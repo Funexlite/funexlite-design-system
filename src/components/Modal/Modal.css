@@ -1,0 +1,41 @@
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.ds-modal {
+  background-color: var(--ds-color-neutral-50);
+  color: var(--ds-color-neutral-900);
+  border-radius: var(--ds-radius-md);
+  padding: 24px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--ds-shadow-overlay);
+  outline: none;
+}
+
+.ds-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ds-modal__title {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.ds-modal__close {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--ds-color-neutral-700);
+}
