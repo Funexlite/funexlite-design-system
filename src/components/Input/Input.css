@@ -1,0 +1,41 @@
+.ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--ds-font-family);
+}
+
+.ds-field__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-color-neutral-900);
+}
+
+.ds-field__input {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--ds-radius-md);
+    border: 1px solid var(--ds-color-neutral-200);
+    background-color: var(--ds-color-neutral-50);
+    color: var(--ds-color-neutral-900);
+    font-size: 1rem;
+}
+
+.ds-field__input:focus-visible {
+    outline: 2px solid var(--ds-color-primary-500);
+    outline-offset: 2px;
+}
+
+.ds-field__input--error {
+    border-color: var(--ds-color-danger-500);
+}
+
+.ds-field__message {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ds-color-neutral-700);
+}
+
+.ds-field__message--error {
+    color: var(--ds-color-danger-600);
+}
