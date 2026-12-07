@@ -1,15 +1,42 @@
-import { definePreview } from '@storybook/react-vite'
-import addonA11y from '@storybook/addon-a11y';
-import addonDocs from '@storybook/addon-docs';
+import type { Preview } from '@storybook/react';
+import React from 'react';
+import { ThemeProvider } from '../src/theme/ThemeProvider';
 
-export default definePreview({
-  addons: [addonA11y(), addonDocs()],
-  parameters: {
-    controls: {
-      matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Global theme for components',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
       },
     },
   },
-});
+  decorators: [
+    (Story, context) => {
+      const selectedTheme = (context.globals.theme as 'light' | 'dark') || 'light';
+      return (
+        <ThemeProvider defaultTheme={selectedTheme}>
+          <div style={{ padding: '1rem' }}>
+            <Story />
+          </div>
+        </ThemeProvider>
+      );
+    },
+  ],
+  parameters: {
+    a11y: {
+      config: {},
+      options: {
+        checks: { 'color-contrast': { options: { noScroll: true } } },
+      },
+    },
+  },
+};
+
+export default preview;
