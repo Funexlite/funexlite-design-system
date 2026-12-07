@@ -1,0 +1,66 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-font-family);
+  font-weight: 600;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--ds-color-primary-500);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ds-button--sm { height: 32px; padding: 0 12px; font-size: 0.875rem; }
+.ds-button--md { height: 40px; padding: 0 16px; font-size: 1rem; }
+.ds-button--lg { height: 48px; padding: 0 24px; font-size: 1.125rem; }
+
+.ds-button--primary {
+  background-color: var(--ds-color-primary-600);
+  color: #ffffff;
+}
+.ds-button--primary:hover:not(:disabled) {
+  background-color: var(--ds-color-primary-700);
+}
+
+.ds-button--secondary {
+  background-color: var(--ds-color-neutral-100);
+  color: var(--ds-color-neutral-900);
+  border-color: var(--ds-color-neutral-200);
+}
+.ds-button--secondary:hover:not(:disabled) {
+  background-color: var(--ds-color-neutral-200);
+}
+
+.ds-button--danger {
+  background-color: var(--ds-color-danger-500);
+  color: #ffffff;
+}
+.ds-button--danger:hover:not(:disabled) {
+  background-color: var(--ds-color-danger-600);
+}
+
+.ds-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-spin 0.6s linear infinite;
+}
+
+.ds-button__content--hidden { visibility: hidden; }
+
+@keyframes ds-spin {
+  to { transform: rotate(360deg); }
+}
