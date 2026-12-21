@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# @acme/design-system
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A zero-dependency, accessible (a11y), token-driven React component library built from scratch with TypeScript, CSS custom properties, Storybook, and Vitest.
 
-Currently, two official plugins are available:
+## Why This Exists
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Across multiple web projects, I kept rebuilding the same core UI primitives—buttons, form inputs, dialogs, and toast notifications—along with the same keyboard and accessibility edge cases. I extracted them into a standalone, tested, themed package with strict CI and coverage gates.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Zero UI library dependencies** — built directly on native HTML, CSS, and DOM APIs (no Radix, Headless UI, or MUI).
+- **Accessibility built in** — focus trapping, focus restoration, `Escape`/`Tab` keyboard handling, `aria-busy`, `aria-invalid`, `aria-describedby`, and `aria-live` announcements.
+- **CSS token theming** — instant light/dark theme switching via `data-theme="light" | "dark"` on the root element.
+- **Storybook documentation** — co-located stories with a global theme switcher and `@storybook/addon-a11y` checks.
+- **CI & coverage gates** — GitHub Actions workflow enforcing TypeScript type-checking, Vitest coverage thresholds, library bundling, and Storybook builds.
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+acme-design-system/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .storybook/
+│   ├── main.ts
+│   └── preview.ts
+├── src/
+│   ├── components/
+│   │   ├── Button/
+│   │   │   ├── Button.tsx
+│   │   │   ├── Button.css
+│   │   │   ├── Button.stories.tsx
+│   │   │   └── Button.test.tsx
+│   │   ├── Input/
+│   │   │   ├── Input.tsx
+│   │   │   ├── Input.css
+│   │   │   ├── Input.stories.tsx
+│   │   │   └── Input.test.tsx
+│   │   ├── Modal/
+│   │   │   ├── Modal.tsx
+│   │   │   ├── Modal.css
+│   │   │   ├── Modal.stories.tsx
+│   │   │   └── Modal.test.tsx
+│   │   └── Toast/
+│   │       ├── ToastProvider.tsx
+│   │       ├── Toast.css
+│   │       ├── Toast.stories.tsx
+│   │       └── Toast.test.tsx
+│   ├── theme/
+│   │   └── ThemeProvider.tsx
+│   ├── tokens/
+│   │   └── tokens.css
+│   └── index.ts
+├── package.json
+├── tsconfig.json
+├── tsup.config.ts
+└── vitest.config.ts
